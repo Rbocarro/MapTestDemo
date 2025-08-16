@@ -1,0 +1,185 @@
+:root {
+  --panel-width: 360px;
+  --accent: #ffff;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  font-family: "Merriweather", serif;
+  overflow: hidden;
+  color: #eee;
+  background: #4545;
+}
+#app {
+  display: block;
+}
+
+#viewer-wrapper {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  background: #111;
+}
+
+/* OSD viewer */
+#openseadragon {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+  image-rendering: smooth;
+}
+
+#marker-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* marker style */
+.marker {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(1, 1, 1, 0.69);
+  border: 2px solid var(--accent);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 2;
+}
+.marker:hover {
+  transform: translate(-50%, -50%) scale(1.12);
+}
+
+#info-panel {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--panel-width);
+  z-index: 4;
+  padding: 22.5px;
+  background: rgba(1, 1, 1, 0.69);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #eee;
+  transform: translateX(var(--panel-width));
+  transition: transform 0.28s ease;
+  overflow: auto;
+  visibility: hidden; /* Add this to prevent flash */
+}
+#info-panel.open {
+  transform: translateX(0);
+  visibility: visible; /* Only visible when open */
+}
+#info-panel.closed {
+  transform: translateX(var(--panel-width));
+  visibility: hidden; /* Keep hidden when closed */
+}
+/* Add this to your existing CSS */
+#info-image-container {
+  margin: 12px 0;
+  max-height: auto; 
+  min-height: auto; 
+  overflow: hidden;
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0,0,0,0.2);
+}
+
+#info-image {
+  max-width: 100%;
+  max-height: 800px; /* Increased from 200px */
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  transition: transform 0.3s ease; /* Smooth hover effect */
+}
+
+/* Remove or keep this depending on your preference */
+#info-links {
+  display: none;
+}
+
+#close-panel {
+  float: right;
+  background: none;
+  border: 0;
+  color: #ccc;
+  font-size: 18px;
+  cursor: pointer;
+}
+#info-title {
+  margin: 0 0 8px;
+  font-size: 24px;
+  color: #fff;
+}
+#info-desc {
+  color: #cfcfcf;
+  line-height: 1.45;
+}
+#info-links a {
+  display: inline-block;
+  margin: 8px 0;
+  color: var(--accent);
+  text-decoration: none;
+}
+#resources-list a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+#resources-list a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+#resources-list li {
+  margin-bottom: 6px;
+  list-style-type: none;
+  position: relative;
+  padding-left: 1rem;
+}
+
+#resources-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+/* small screens */
+@media (max-width: 700px) {
+  :root {
+    --panel-width: 100%;
+  }
+  #info-panel {
+    width: 100%;
+    height: 50vh;
+    top: auto;
+    bottom: 0;
+    transform: translateY(100%);
+    right: 0;
+    left: 0;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+  }
+  #info-panel.closed {
+    transform: translateY(100%);
+  }
+  #info-panel.open {
+    transform: translateY(0);
+  }
+}

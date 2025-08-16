@@ -1,0 +1,29 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;700&display=swap">
+
+<div id="app">
+  <div id="viewer-wrapper">
+    <div id="openseadragon"></div>
+    <div id="marker-layer"></div>
+
+    <!-- Info panel is directly on top of map -->
+    <aside id="info-panel" class="closed">
+      <button id="close-panel">✕</button>
+
+      <h1 id="info-title">Title</h1>
+      
+      <!-- New image container -->
+      <div id="info-image-container">
+        <img id="info-image" src="" alt="">
+      </div>
+      
+      <p id="info-desc">Short description will appear here when a marker is clicked.</p>
+
+      <div id="map-embed-wrap">
+        <iframe id="map-iframe" src="" frameborder="0" style="width:100%; height:200px;"></iframe>
+      </div>
+
+      <h3>Resources</h3>
+      <ul id="resources-list"></ul>
+    </aside>
+  </div>
+</div>
